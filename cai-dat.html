@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Tự làm WayDial</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Hướng dẫn nạp phần mềm WayDial vào board ESP32-S3 ngay trên trình duyệt, cài app và ghép nối.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Overpass:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--blue:#0b4ea2;--deep:#083a7a;--bg:light-dark(#fff,#0a1526);--ink:light-dark(#0d1b2e,#eaf1fb);--soft:light-dark(#44546a,#a9b9d0);--line:light-dark(#c9d5e6,#26395a);--link:light-dark(#0b4ea2,#8fc0ff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Overpass,"Be Vietnam Pro",sans-serif;font-weight:800;line-height:1.14;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px)}h2{font-size:clamp(25px,2.8vw,32px)}
+p{margin:12px 0 0;max-width:64ch}ul{margin:12px 0 0;padding-left:22px;max-width:62ch}li+li{margin-top:6px}
+:focus-visible{outline:3px solid #ffd21f;outline-offset:3px}
+.band{padding:0 max(5vw,18px)}.in{max-width:1040px;margin:auto}
+.top{background:var(--blue);color:#fff;padding-bottom:clamp(40px,5vw,64px)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0 clamp(28px,4vw,52px)}
+nav a{color:#fff;text-decoration:none;font-weight:500;padding:10px 0}nav a:first-child{font:800 25px Overpass,sans-serif}
+.top p{font-size:19px;max-width:54ch}
+main a{color:var(--link)}
+.step{display:grid;grid-template-columns:72px minmax(0,1fr) 220px;gap:8px 28px;padding:clamp(34px,4.5vw,56px) 0;border-bottom:1px solid var(--line);align-items:start}
+.n{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:7px solid #d8141c;background:#fff;color:#000;font:800 25px/1 Overpass,sans-serif;padding-top:3px}
+.step img{width:200px;height:200px;border-radius:50%;background:#000;justify-self:end}
+.step>div:nth-child(2):last-child{grid-column:2/4}
+.step img.wide{width:100%;height:auto;border-radius:12px;background:#dbe6f5;margin-top:20px;justify-self:auto}ol{margin:12px 0 0;padding-left:22px;max-width:62ch}.files{margin-top:18px}
+.btn,button.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;margin-top:20px;border:0;border-radius:8px;background:var(--blue);color:#fff;font:600 17px "Be Vietnam Pro",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--deep)}main a.btn{color:#fff}
+.warn{margin-top:18px;padding:14px 18px;border-radius:8px;background:#ffd21f;color:#1c1600;max-width:64ch}
+.soft{color:var(--soft)}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{font-weight:600;cursor:pointer;min-height:30px}
+.help{padding-block:clamp(40px,5vw,64px)}
+footer{background:var(--deep);color:#fff;font-size:15px;padding-block:28px}footer p{margin:0;max-width:90ch}
+@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr)}.step img,.step>div:nth-child(2):last-child{grid-column:auto;justify-self:start}.step img:not(.wide){margin-top:14px;width:170px;height:170px}}
+</style></head><body>
+<header class="band top"><div class="in"><nav><a href="index.html">WayDial</a><a href="index.html#tu-lam">Linh kiện</a></nav>
+<h1>Tự làm một chiếc WayDial</h1><p>Có đủ linh kiện rồi thì làm theo tám bước dưới đây. Bước nạp phần mềm chạy ngay trên trang này, không cần cài công cụ lập trình.</p></div></header>
+<main class="band"><div class="in">
+<section class="step"><div class="n">1</div><div><h2>Kiểm tra board</h2>
+<ul><li>Chip <b>ESP32-S3 R8</b></li><li>Bộ nhớ flash <b>16 MB</b></li><li>Màn tròn <b>1,28 inch, 240 × 240, có cảm ứng</b></li></ul>
+<p>Bạn cũng cần một máy tính có Chrome hoặc Edge và cáp USB truyền dữ liệu. Điện thoại không nạp được.</p>
+<p class="warn">Phần mềm này viết riêng cho một loại board. Board khác cách nối màn có thể nạp xong mà màn vẫn đen.</p></div></section>
+<section class="step"><div class="n">2</div><div><h2>Nạp phần mềm vào board</h2>
+<p>Cắm board vào máy tính, bấm nút rồi chọn cổng có tên <b>USB JTAG/serial</b>. Với board mới, đánh dấu chọn xóa dữ liệu cũ (<b>Erase device</b>). Chờ đến khi báo hoàn tất, đừng rút cáp giữa chừng.</p>
+<esp-web-install-button manifest="nap/manifest.json"><button class="btn" slot="activate" id="nap">Nạp phần mềm</button><p class="warn" slot="unsupported">Trình duyệt này không nạp được qua USB. Hãy mở trang bằng Chrome hoặc Edge trên máy tính.</p><p class="warn" slot="not-allowed">Trang cần được mở qua địa chỉ https thì mới nạp được.</p></esp-web-install-button>
+<p class="soft" id="cho">Đang tải công cụ nạp…</p>
+<p>Nạp xong, màn tròn sáng lên và báo chưa kết nối.</p></div><img src="man/cho.png" alt="Màn tròn hiện mũi tên và chữ Chưa kết nối"></section>
+<section class="step"><div class="n">3</div><div><h2>Cài Waze Mod</h2><p>Tải Waze Mod từ <a href="https://wazemod.io.vn/">trang chính thức của Waze Mod</a>, mở app và cho phép dùng vị trí. Lượt rẽ, tốc độ và cảnh báo camera đến từ app này.</p></div></section>
+<section class="step"><div class="n">4</div><div><h2>Cài app WayDial</h2><p>Tải file về điện thoại Android rồi mở để cài. Android sẽ hỏi có cho phép cài từ trình duyệt không, bạn đồng ý cho lần này.</p><a class="btn" href="tai/WayDial.apk" download>Tải app WayDial</a><p>Mở app và cấp ba quyền: vị trí chính xác, thiết bị ở gần, thông báo.</p></div></section>
+<section class="step"><div class="n">5</div><div><h2>Ghép nối</h2><ul><li>Trong WayDial, bấm <b>Tìm đồng hồ</b> và chọn WayDial.</li><li>Nhập mã 6 số đang hiện trên màn tròn.</li><li>Bấm <b>Kết nối Waze Mod</b>.</li></ul><p>Khi app báo “Đồng hồ đã kết nối”, bản đồ sẽ hiện trên màn tròn.</p></div><img src="man/ban-do.png" alt="Màn bản đồ với giới hạn 50 và camera"></section>
+<section class="step"><div class="n">6</div><div><h2>Chỉnh theo ý bạn</h2><ul><li>Bấm <b>Cho phép chạy nền</b> để điện thoại không tự tắt app.</li><li>Chọn loại xe và mặt đồng hồ.</li><li>Muốn dùng màn nhạc thì bấm <b>Mở cài đặt quyền</b> và cho phép WayDial.</li></ul><p>Vuốt trái hoặc phải trên màn tròn để đổi giữa sáu màn.</p></div><img src="man/so-lon.png" alt="Mặt đồng hồ số lớn"></section>
+<section class="step"><div class="n">7</div><div><h2>In vỏ và lắp máy</h2>
+<p>Vỏ tròn như viên sỏi, rộng khoảng 56 mm, dày 19 mm chưa tính ngàm gắn. Bên trong có chỗ cho board và pin LiPo 603040 (6 × 30 × 40 mm).</p>
+<img class="wide" src="man/vo.png" alt="Vỏ đã lắp và vỏ tách rời: nắp trước, tấm ngăn, nắp sau có ngàm GoPro, nút che cổng USB">
+<a class="btn" href="vo/WayDial-vo.zip" download>Tải bộ vỏ (STL)</a>
+<ul class="files">
+<li><a href="vo/waydial_front_bezel.stl" download>Nắp trước</a>, đặt mặt màn hình xuống bàn in</li>
+<li><a href="vo/waydial_mid_plate.stl" download>Tấm ngăn</a> giữa board và pin</li>
+<li><a href="vo/waydial_back_gopro.stl" download>Nắp sau có ngàm GoPro</a>, cần bật support khi in</li>
+<li><a href="vo/waydial_back_flat.stl" download>Nắp sau phẳng</a>, chọn thay cho bản có ngàm</li>
+<li><a href="vo/waydial_usb_cap.stl" download>Nút che cổng USB</a></li></ul>
+<p>Cần thêm 4 vít M2 để giữ tấm ngăn vào board và 4 vít M2.5 × 12 mm để ghép hai nắp. Thứ tự lắp:</p>
+<ol><li>Đặt board vào nắp trước, màn hướng ra cửa sổ tròn, cổng USB nằm ở phần mũi dưới.</li>
+<li>Bắt tấm ngăn lên board, luồn dây pin qua khe. Không để vít hay cạnh nhọn chạm vào pin.</li>
+<li>So chiều cực âm dương của pin với ký hiệu trên board <b>trước khi cắm</b>. Cắm ngược có thể làm hỏng board.</li>
+<li>Đặt pin vào khoang, ghép nắp sau rồi siết đều bốn vít. Nếu phải ép mới đóng được thì mở ra xem lại, đừng ép lên pin.</li></ol>
+<p class="warn">Mẫu vỏ này chưa được in và lắp thử. Hãy in tấm ngăn và nắp trước để ướm với board trước khi in hết bộ.</p></div></section>
+<section class="step"><div class="n">8</div><div><h2>Gắn lên xe</h2><ul><li>Dùng kẹp ghi đông loại GoPro nếu bạn in nắp sau có ngàm.</li><li>Gắn chắc, không che đồng hồ xe và không vướng khi bẻ lái hết cỡ.</li><li>Vỏ có khe hở ở nút bấm và khe thẻ nhớ nên không chống nước. Tháo ra khi trời mưa.</li><li>Nên in bằng PETG hoặc ASA. PLA dễ mềm và cong khi để xe ngoài nắng, và đừng để máy có pin phơi nắng lâu.</li></ul><p>Đi thử một vòng ngắn trên đường quen trước khi dùng hằng ngày, và chỉ thao tác khi đã dừng xe.</p></div></section>
+<section class="help"><h2>Gặp trục trặc</h2>
+<details><summary>Không thấy cổng nào để chọn</summary><p>Thử cáp khác trước, vì nhiều cáp chỉ sạc được. Nếu vẫn không thấy, rút cáp, giữ nút BOOT trên board, cắm lại rồi thả nút.</p></details>
+<details><summary>Đang nạp thì báo lỗi</summary><p>Đóng các chương trình khác đang dùng cổng USB của board, cắm thẳng vào máy tính thay vì qua bộ chia, rồi nạp lại. Nạp dở không làm hỏng board.</p></details>
+<details><summary>Nạp xong mà màn vẫn đen</summary><p>Rút ra cắm lại một lần. Nếu vẫn đen, nhiều khả năng board không cùng loại hoặc flash không đủ 16 MB.</p></details>
+<details><summary>App không tìm thấy đồng hồ</summary><p>Bật Bluetooth, để điện thoại sát board và kiểm tra đã cấp quyền thiết bị ở gần. Một board chỉ nối với một điện thoại tại một thời điểm.</p></details>
+<details><summary>Các lần cập nhật sau</summary><p>Không cần cắm máy tính. Trong app, bấm <b>Cập nhật phần mềm đồng hồ</b> và chọn file cập nhật.</p></details></section>
+</div></main>
+<footer class="band"><div class="in"><p>WayDial là dự án độc lập, không thuộc Waze hay Waze Mod. Cảnh báo chỉ để tham khảo, hãy luôn theo biển báo thật trên đường. Công cụ nạp: ESP Web Tools (Apache 2.0).</p></div></footer>
+<script type="module">
+const wait=document.getElementById('cho');
+try{await import('https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module');wait.remove()}
+catch{wait.textContent='Không tải được công cụ nạp. Kiểm tra mạng rồi tải lại trang.'}
+</script></body></html>

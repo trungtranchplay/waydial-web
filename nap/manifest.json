@@ -1,0 +1,28 @@
+{
+ "name": "WayDial",
+ "version": "0.4.3 (47040db8)",
+ "new_install_prompt_erase": true,
+ "builds": [
+  {
+   "chipFamily": "ESP32-S3",
+   "parts": [
+    {
+     "path": "bootloader.bin",
+     "offset": 0
+    },
+    {
+     "path": "partitions.bin",
+     "offset": 32768
+    },
+    {
+     "path": "otadata.bin",
+     "offset": 57344
+    },
+    {
+     "path": "waydial.bin",
+     "offset": 65536
+    }
+   ]
+  }
+ ]
+}
