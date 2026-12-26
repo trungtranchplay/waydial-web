@@ -147,10 +147,18 @@ footer p{max-width:90ch}footer p+p{margin-top:10px}
 <ul class="parts" id="parts"></ul>
 <p id="huong-dan" style="margin-top:26px" hidden>Đã đủ đồ? <a href="cai-dat.html">Làm theo hướng dẫn từng bước</a></p>
 <p class="soft note" id="note" hidden></p>
+<h3 style="margin-top:44px" id="esp32">ESP32 nào làm được, ESP32 nào không</h3>
+<dl style="margin-top:18px">
+<div><dt>✅ Làm được ngay</dt><dd>ESP32-S3 R8, flash 16 MB, màn tròn GC9A01 1,28 inch cảm ứng, đúng loại board trong danh sách trên. Nạp từ trình duyệt.</dd></div>
+<div><dt>✅ Làm được, phải sửa mã</dt><dd>ESP32-S3 khác có PSRAM và flash từ 8 MB, ví dụ N8R2, N8R8, N16R8. Cần đổi chân và loại màn rồi build lại.</dd></div>
+<div><dt>⚠️ Có thể, chưa chạy thử trên board thật</dt><dd>ESP32 đời đầu có PSRAM (WROVER) và flash từ 8 MB.</dd></div>
+<div><dt>🟡 Chỉ hiện chữ và số, không có bản đồ và xe 3D</dt><dd>ESP32 WROOM, S3 không PSRAM, C3, C6 và mọi board flash 4 MB. Phải tự viết một phần mềm gọn.</dd></div>
+<div><dt>❌ Không làm được</dt><dd>ESP32-S2, ESP32-P4 và ESP8266, vì không có sẵn Bluetooth.</dd></div>
+</dl>
 <h3 style="margin-top:38px">Mã nguồn mở trên GitHub</h3>
 <p class="soft" style="margin-top:10px">Có đủ mã app Android và phần mềm ESP32, dùng và sửa tự do theo giấy phép MIT.</p>
 <p style="margin-top:14px"><a href="https://github.com/trungtranchplay/waydial-source">Lấy mã nguồn WayDial</a></p>
-<p style="margin-top:10px"><a href="https://github.com/trungtranchplay/waydial-source/blob/main/firmware/BOARD-KHAC.md">Làm với board ESP32 khác</a></p>
+<p style="margin-top:10px"><a href="https://github.com/trungtranchplay/waydial-source/blob/main/firmware/BOARD-KHAC.md">Bảng đầy đủ và cách làm với board ESP32 khác</a></p>
 </div></section>
 
 <section class="band blue"><div class="in two">
