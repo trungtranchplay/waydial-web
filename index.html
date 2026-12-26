@@ -172,11 +172,9 @@ $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);show();
 const ban=self.noiBan||{link:{}};
 const parts=[
 {ten:'Board ESP32-S3 R8 màn tròn',ta:'Flash 16 MB, 240 MHz, màn TFT IPS cảm ứng 1,28 inch, 240 × 240 điểm ảnh. Nhớ chọn bản có cảm ứng (Touch).',ma:'board'},
-{ten:'Pin cho board và màn hình',ta:'LiPo 603040 (6 × 30 × 40 mm) để vừa khoang pin của vỏ. Trước khi cắm, kiểm tra đầu nối và chiều cực âm dương khớp với board.',ma:'pin'},
+{ten:'Pin cho board và màn hình',ta:'LiPo 603040 (6 × 30 × 40 mm). Trước khi cắm, kiểm tra đầu nối và chiều cực âm dương khớp với board.',ma:'pin'},
 {ten:'Cáp USB truyền dữ liệu',ta:'Để nạp phần mềm lần đầu. Cáp chỉ sạc sẽ không dùng được.',ma:'cap'},
-{ten:'Nguồn USB 5 V trên xe',ta:'Cổng sạc gắn xe hoặc pin dự phòng để cấp điện cho màn.',ma:'nguon'},
-{ten:'Vỏ in 3D',ta:'File in tải ở trang hướng dẫn. Cần thêm 4 vít M2 và 4 vít M2.5 × 12 mm.',ma:'vo'},
-{ten:'Kẹp ghi đông kiểu GoPro',ta:'Khớp với ngàm trên vỏ, chọn cỡ vừa ghi đông xe bạn.',ma:'gia'}];
+{ten:'Nguồn USB 5 V trên xe',ta:'Cổng sạc gắn xe hoặc pin dự phòng để cấp điện cho màn.',ma:'nguon'}];
 for(const p of parts){const li=document.createElement('li'),h=document.createElement('h3'),t=document.createElement('p');h.textContent=p.ten;t.textContent=p.ta;t.className='soft';li.append(h,t);
 const link=ban.link[p.ma];if(/^https:\/\//.test(link)){const a=document.createElement('a');a.href=link;a.rel='sponsored noopener';a.target='_blank';a.textContent='Xem nơi bán';li.append(a);$('note').textContent=ban.ghiChu;$('note').hidden=false}$('parts').append(li)}
 // Trong khung xem của claude.ai không nạp được qua USB nên không hiện link.
