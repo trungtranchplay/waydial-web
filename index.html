@@ -76,6 +76,7 @@ dt{font-weight:600}dd{margin:2px 0 0;color:var(--soft)}
 .parts li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:6px 32px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
 .parts a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none}
 .parts a:hover{background:var(--deep)}
+.shops{display:flex;flex-wrap:wrap;gap:8px}.shops a{margin-top:0!important}@media(min-width:821px){#boards li{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 262px}}
 .note{font-size:15px;margin-top:20px}
 footer{background:var(--deep);color:#fff;font-size:15px}
 footer p{max-width:90ch}footer p+p{margin-top:10px}
@@ -155,6 +156,12 @@ footer p{max-width:90ch}footer p+p{margin-top:10px}
 <div><dt>🟡 Chỉ hiện chữ và số, không có bản đồ và xe 3D</dt><dd>ESP32 WROOM, S3 không PSRAM, C3, C6 và mọi board flash 4 MB. Phải tự viết một phần mềm gọn.</dd></div>
 <div><dt>❌ Không làm được</dt><dd>ESP32-S2, ESP32-P4 và ESP8266, vì không có sẵn Bluetooth.</dd></div>
 </dl>
+<div id="co-man" hidden>
+<h3 style="margin-top:44px">Board có sẵn màn hình</h3>
+<p class="soft" style="margin-top:10px">Chỉ loại màn tròn 1,28 inch nạp là chạy. Các loại còn lại phải sửa mã và chưa được chạy thử với WayDial. Thông số lấy từ trang bán và tài liệu của hãng, nên hỏi lại shop trước khi mua.</p>
+<ul class="parts" id="boards"></ul>
+<p class="soft note" id="note2"></p>
+</div>
 <h3 style="margin-top:38px">Mã nguồn mở trên GitHub</h3>
 <p class="soft" style="margin-top:10px">Có đủ mã app Android và phần mềm ESP32, dùng và sửa tự do theo giấy phép MIT.</p>
 <p style="margin-top:14px"><a href="https://github.com/trungtranchplay/waydial-source">Lấy mã nguồn WayDial</a></p>
@@ -190,6 +197,17 @@ const parts=[
 {ten:'Nguồn USB 5 V trên xe',ta:'Cổng sạc gắn xe hoặc pin dự phòng để cấp điện cho màn.',ma:'nguon'}];
 for(const p of parts){const li=document.createElement('li'),h=document.createElement('h3'),t=document.createElement('p');h.textContent=p.ten;t.textContent=p.ta;t.className='soft';li.append(h,t);
 const link=ban.link[p.ma];if(/^https:\/\//.test(link)){const a=document.createElement('a');a.href=link;a.rel='sponsored noopener';a.target='_blank';a.textContent='Xem nơi bán';li.append(a);$('note').textContent=ban.ghiChu;$('note').hidden=false}$('parts').append(li)}
+// Board có sẵn màn hình: mỗi loại một hoặc nhiều nơi bán, link cũng ở lien-ket.js.
+const boards=[
+{ten:'✅ Màn tròn 1,28 inch',ta:'Nạp là chạy. Chọn bản N16R8 có cảm ứng (Capacitive Touch). Nơi bán 2 trông giống hệt nhưng chưa chạy thử.',ma:['tron1','tron2']},
+{ten:'🛠️ Màn vuông 1,54 inch',ta:'Phải sửa mã. Cũng 240 × 240 điểm ảnh nên dễ chuyển nhất: đổi chân và loại màn.',ma:['vuong']},
+{ten:'🛠️ Màn vuông 1,54 inch, có vỏ',ta:'Phải sửa mã. N16R8, bán kèm vỏ. Chưa rõ chip màn và sơ đồ chân, hãy hỏi shop trước khi mua.',ma:['vuongVo']},
+{ten:'🛠️ Màn 2,8 inch',ta:'Phải sửa mã, gồm cả phần cảm ứng. 240 × 320 điểm ảnh. Chọn mã ES3C28P (có cảm ứng), tránh ES3N28P (không cảm ứng). Nơi bán 5 ghi mã ES3N28P.',ma:['m28a','m28b','m28c','m28d','m28e']},
+{ten:'🛠️ Màn 4 inch',ta:'Phải sửa mã, gồm cả phần cảm ứng. N16R8, 320 × 480 điểm ảnh. Chưa sửa bố cục thì giao diện chỉ nằm ở giữa màn.',ma:['m40']}];
+for(const b of boards){const co=b.ma.filter(m=>/^https:\/\//.test(ban.link[m]));if(!co.length)continue;
+const li=document.createElement('li'),h=document.createElement('h3'),t=document.createElement('p'),n=document.createElement('div');h.textContent=b.ten;t.textContent=b.ta;t.className='soft';n.className='shops';
+co.forEach((m,i)=>{const a=document.createElement('a');a.href=ban.link[m];a.rel='sponsored noopener';a.target='_blank';a.textContent=co.length>1?'Nơi bán '+(i+1):'Xem nơi bán';a.setAttribute('aria-label',a.textContent+': '+b.ten.replace(/^\S+ /,''));n.append(a)});
+li.append(h,t,n);$('boards').append(li);$('note2').textContent=ban.ghiChu;$('co-man').hidden=false}
 // Trong khung xem của claude.ai không nạp được qua USB nên không hiện link.
 if(self===top)$('huong-dan').hidden=false;
 const cars=[['xe-may','Xe máy'],['o-to','Ô tô'],['taxi','Taxi']];
