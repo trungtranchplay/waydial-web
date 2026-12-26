@@ -83,7 +83,7 @@ footer p{max-width:90ch}footer p+p{margin-top:10px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <header class="blue top"><div class="in">
-<nav aria-label="Trang"><b>WayDial</b><a href="#bien">Biển báo</a><a href="#xe">Loại xe</a><a href="#mat">Mặt đồng hồ</a><a href="#hoat-dong">Cách hoạt động</a><a href="#tu-lam">Tự làm</a></nav>
+<nav aria-label="Trang"><b>WayDial</b><a href="#bien">Biển báo</a><a href="#xe">Loại xe</a><a href="#mat">Mặt đồng hồ</a><a href="#hoat-dong">Cách hoạt động</a><a href="#tu-lam">Tự làm</a><a href="https://github.com/trungtranchplay/waydial-source">Mã nguồn</a></nav>
 <div class="hero">
 <div><h1>Biển báo phía trước, ngay trên tay lái</h1>
 <p>WayDial là màn hình tròn gắn trên xe. Nó nhận biển báo, camera và chỉ đường từ điện thoại qua Bluetooth, để bạn liếc một cái là thấy.</p>
@@ -120,13 +120,14 @@ footer p{max-width:90ch}footer p+p{margin-top:10px}
 </ul></div></section>
 
 <section class="band blue" id="hoat-dong"><div class="in">
-<h2>Điện thoại lo dữ liệu, đồng hồ lo hiển thị</h2>
+<h2>Waze Mod cho dữ liệu, WayDial vẽ lại lên màn</h2>
+<p style="margin-top:14px">Waze Mod chỉ gửi ra chữ và số, không gửi được bản đồ hay đường đi cho màn hình ngoài. WayDial làm phần còn thiếu đó.</p>
 <div class="flow">
-<div><h3>Waze Mod</h3><p>Gửi lượt rẽ, tốc độ, giới hạn và cảnh báo trên tuyến đường.</p></div>
+<div><h3>Waze Mod</h3><p>Tính đường, rồi gửi lượt rẽ, tốc độ, giới hạn và cảnh báo dạng chữ và số thẳng tới màn tròn.</p></div>
 <svg width="44" height="24" viewBox="0 0 44 24" fill="none" stroke="#fff" stroke-width="4" aria-hidden="true"><path d="M0 12h40M29 2l11 10-11 10"/></svg>
-<div><h3>App WayDial</h3><p>Chạy ngầm trên Android. Gửi thêm bản đồ, biển báo, giờ, thời tiết và bài đang phát.</p></div>
+<div><h3>App WayDial</h3><p>Hỏi Waze Mod chỗ rẽ kế tiếp, tự vẽ bản đồ quanh xe và đường xanh, rồi gửi sang màn tròn. Kèm giờ, thời tiết và bài đang phát.</p></div>
 <svg width="44" height="24" viewBox="0 0 44 24" fill="none" stroke="#fff" stroke-width="4" aria-hidden="true"><path d="M0 12h40M29 2l11 10-11 10"/></svg>
-<div><h3>Màn hình tròn</h3><p>Board ESP32-S3 màn 1,28 inch gộp các biển trùng nhau, xếp thứ tự ưu tiên rồi vẽ lên màn. Tự nối lại khi mất kết nối.</p></div>
+<div><h3>Màn hình tròn</h3><p>Board ESP32-S3 màn 1,28 inch ghép hai nguồn, bỏ biển trùng, chọn cảnh báo quan trọng nhất rồi vẽ lên màn. Tự nối lại khi mất kết nối.</p></div>
 </div></div></section>
 
 <section class="band"><div class="in two">
@@ -146,6 +147,10 @@ footer p{max-width:90ch}footer p+p{margin-top:10px}
 <ul class="parts" id="parts"></ul>
 <p id="huong-dan" style="margin-top:26px" hidden>Đã đủ đồ? <a href="cai-dat.html">Làm theo hướng dẫn từng bước</a></p>
 <p class="soft note" id="note" hidden></p>
+<h3 style="margin-top:38px">Mã nguồn mở trên GitHub</h3>
+<p class="soft" style="margin-top:10px">Có đủ mã app Android và phần mềm ESP32, dùng và sửa tự do theo giấy phép MIT.</p>
+<p style="margin-top:14px"><a href="https://github.com/trungtranchplay/waydial-source">Lấy mã nguồn WayDial</a></p>
+<p style="margin-top:10px"><a href="https://github.com/trungtranchplay/waydial-source/blob/main/firmware/BOARD-KHAC.md">Làm với board ESP32 khác</a></p>
 </div></section>
 
 <section class="band blue"><div class="in two">

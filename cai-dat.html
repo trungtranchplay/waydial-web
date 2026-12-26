@@ -38,7 +38,7 @@ footer{background:var(--deep);color:#fff;font-size:15px;padding-block:28px}foote
 <section class="step"><div class="n">1</div><div><h2>Kiểm tra board</h2>
 <ul><li>Chip <b>ESP32-S3 R8</b></li><li>Bộ nhớ flash <b>16 MB</b></li><li>Màn tròn <b>1,28 inch, 240 × 240, có cảm ứng</b></li></ul>
 <p>Bạn cũng cần một máy tính có Chrome hoặc Edge và cáp USB truyền dữ liệu. Điện thoại không nạp được.</p>
-<p class="warn">Phần mềm này viết riêng cho một loại board. Board khác cách nối màn có thể nạp xong mà màn vẫn đen.</p></div></section>
+<p class="warn">Phần mềm này viết riêng cho một loại board. Board khác cách nối màn có thể nạp xong mà màn vẫn đen. Khi đó hãy <a href="https://github.com/trungtranchplay/waydial-source/blob/main/firmware/BOARD-KHAC.md">làm theo hướng dẫn cho board ESP32 khác</a>.</p></div></section>
 <section class="step"><div class="n">2</div><div><h2>Nạp phần mềm vào board</h2>
 <p>Cắm board vào máy tính, bấm nút rồi chọn cổng có tên <b>USB JTAG/serial</b>. Với board mới, đánh dấu chọn xóa dữ liệu cũ (<b>Erase device</b>). Chờ đến khi báo hoàn tất, đừng rút cáp giữa chừng.</p>
 <esp-web-install-button manifest="nap/manifest.json"><button class="btn" slot="activate" id="nap">Nạp phần mềm</button><p class="warn" slot="unsupported">Trình duyệt này không nạp được qua USB. Hãy mở trang bằng Chrome hoặc Edge trên máy tính.</p><p class="warn" slot="not-allowed">Trang cần được mở qua địa chỉ https thì mới nạp được.</p></esp-web-install-button>
